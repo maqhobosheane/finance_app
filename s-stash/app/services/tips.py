@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 from decimal import Decimal
 from sqlalchemy.orm import Session
-from sqlalchemy import func, select
+from sqlalchemy import func, select, case
 from .. import models
 from ..crud import month_spend_by_category
 
@@ -53,8 +53,15 @@ def tips_today(db: Session, user_id: int, today: date):
     prev2 = prev - seven
 
     q = (
-        select(models.Category.name,
-               func.coalesce(func.sum(func.case((models.Transaction.type == "outflow", models.Transaction.amount), else_=0)), 0).label("spent"))
+        select(
+        models.Category.name,
+        func.coalesce(
+            func.sum(
+                case((models.Transaction.type == "outflow", models.Transaction.amount), else_=0)
+            ),
+            0,
+        ).label("spent"),
+    )
         .join(models.Transaction, models.Transaction.category_id == models.Category.id)
         .where(models.Transaction.user_id == user_id)
         .where(models.Transaction.date >= prev)
@@ -64,8 +71,15 @@ def tips_today(db: Session, user_id: int, today: date):
     cur_map = {name: float(spent or 0) for name, spent in db.execute(q).all()}
 
     q2 = (
-        select(models.Category.name,
-               func.coalesce(func.sum(func.case((models.Transaction.type == "outflow", models.Transaction.amount), else_=0)), 0).label("spent"))
+        select(
+        models.Category.name,
+        func.coalesce(
+            func.sum(
+                case((models.Transaction.type == "outflow", models.Transaction.amount), else_=0)
+            ),
+            0,
+        ).label("spent"),
+    )
         .join(models.Transaction, models.Transaction.category_id == models.Category.id)
         .where(models.Transaction.user_id == user_id)
         .where(models.Transaction.date >= prev2)
