@@ -133,3 +133,17 @@ def update_category(db: Session, category_id: int, **fields) -> models.Category:
     db.commit()
     db.refresh(cat)
     return cat
+
+def create_default_categories(db, user_id: int):
+    defaults = [
+        ("Rent", 3000),
+        ("Groceries", 1200),
+        ("Transport", 600),
+        ("Data", 300),
+        ("Eating-Out", 400),
+        ("Fun", 300),
+    ]
+    for name, budget in defaults:
+        obj = models.Category(user_id=user_id, name=name, monthly_budget=float(budget))
+        db.add(obj)
+    db.commit()
