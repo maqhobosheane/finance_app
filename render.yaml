@@ -10,9 +10,9 @@ services:
       - key: PYTHONUNBUFFERED
         value: "1"
       - key: DATABASE_URL
-        value: "sqlite:///./s_stash.db"   # demo only; use Postgres for persistence
+        value: "sqlite:///./s_stash.db"   # to use Postgres for persistence
       - key: FRONTEND_ORIGIN
-        value: "http://localhost:5173"    # update to your Render frontend URL after first deploy
+        value: "http://localhost:5173"    
 
   - type: static
     name: s-stash-ui
