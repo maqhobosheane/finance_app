@@ -122,3 +122,14 @@ def top_categories_in_range(db: Session, user_id: int, start: date, end: date, l
         .limit(limit)
     )
     return [{"category": name, "spent": float(spent or 0)} for name, spent in db.execute(stmt).all()]
+
+def update_category(db: Session, category_id: int, **fields) -> models.Category:
+    cat = db.get(models.Category, category_id)
+    if not cat:
+        raise ValueError("Category not found")
+    for k, v in fields.items():
+        if v is not None and hasattr(cat, k):
+            setattr(cat, k, v)
+    db.commit()
+    db.refresh(cat)
+    return cat

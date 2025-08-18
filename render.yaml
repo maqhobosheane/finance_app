@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: s-stash-api
+    env: docker
+    rootDir: s-stash
+    dockerfilePath: s-stash/Dockerfile
+    plan: free
+    region: frankfurt
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DATABASE_URL
+        value: "sqlite:///./s_stash.db"   # demo only; use Postgres for persistence
+      - key: FRONTEND_ORIGIN
+        value: "http://localhost:5173"    # update to your Render frontend URL after first deploy
+
+  - type: static
+    name: s-stash-ui
+    env: static
+    rootDir: s-stash-ui
+    buildCommand: npm ci && npm run build || (npm install && npm run build)
+    staticPublishPath: s-stash-ui/dist
+    plan: free
+    region: frankfurt

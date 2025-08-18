@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom theme override for pink background */
+body {
+  @apply bg-pink-50 text-gray-800;
+}

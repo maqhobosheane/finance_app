@@ -6,6 +6,11 @@ class UserCreate(BaseModel):
     name: str
     email: EmailStr
     password: str
+    
+class CategoryUpdate(BaseModel):
+    name: str | None = None
+    monthly_budget: float | None = None
+    is_fixed: bool | None = None
 
 class UserOut(BaseModel):
     id: int
